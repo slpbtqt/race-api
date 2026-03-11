@@ -29,10 +29,11 @@ public class RunnerController {
     public Runner getById(@PathVariable Long id) {
         return runnerService.getById(id);
     }
-	@PostMapping
-	public Runner create(@RequestBody Runner runner) {
-	    return runner;
+
+    @PostMapping
+public Runner create(@RequestBody Runner runner) {
+    return runnerService.create(runner);
+}	
 }
-	    }
 
 
