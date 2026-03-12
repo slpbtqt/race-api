@@ -1,3 +1,5 @@
+package com.takima.race.runner.entities;
+
 import java.sql.Date;
 import java.util.Objects;
 
