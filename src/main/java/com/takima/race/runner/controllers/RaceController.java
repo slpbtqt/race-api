@@ -1,12 +1,26 @@
+package com.takima.race.runner.controllers;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.takima.race.runner.entities.Race;
+import com.takima.race.runner.services.RaceService;
+
 @RestController
 @RequestMapping("/races")
-package com.takima.race.runner.controllers;
-
 public class RaceController {
-	private final Race
 
-	
+	private final RaceService raceService;
+
+	public RaceController(RaceService raceService) {
+		this.raceService = raceService;
+	}
+
+	@GetMapping
+	public List<Race> getAll() {
+		return raceService.getAll();
+	}
 }
