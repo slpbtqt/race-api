@@ -3,6 +3,8 @@ package com.takima.race.runner.controllers;
 import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -23,4 +25,11 @@ public class RaceController {
 	public List<Race> getAll() {
 		return raceService.getAll();
 	}
+	
+
+	@PostMapping
+	public Race create(@RequestBody Race race){
+		return raceService.create(race);
+	}
+
 }
