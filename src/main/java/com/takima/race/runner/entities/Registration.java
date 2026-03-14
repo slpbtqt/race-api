@@ -14,6 +14,7 @@ public class Registration {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 
+	private long id;
 	private long runnerId;
 	private long raceId;
 	private Date date;
@@ -22,7 +23,7 @@ public class Registration {
 	public boolean equals(Object o) {
 		if (o == null || getClass() != o.getClass()) return false;
 		Registration registration  = (Registration) o;
-		return Objects.equals(raceId, registration.raceId);
+		return Objects.equals(id, registration.id);
 	}
 
 	@Override
