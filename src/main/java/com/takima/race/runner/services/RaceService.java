@@ -34,6 +34,10 @@ public class RaceService {
 			new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("Race %s not found", id)));
 		
 	}
+	public int countRunnersPerRace(Long raceId){
+		
 
+
+	}
 }
 
