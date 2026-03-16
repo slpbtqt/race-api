@@ -11,14 +11,18 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.takima.race.runner.entities.Race;
 import com.takima.race.runner.services.RaceService;
+import com.takima.race.runner.services.RegistrationService;
+
 
 @RestController
 @RequestMapping("/races")
 public class RaceController {
 
+	private final RegistrationService registrationService; 
 	private final RaceService raceService;
 
-	public RaceController(RaceService raceService) {
+	public RaceController(RaceService raceService, RegistrationService registrationService) {
+		this.registrationService = registrationService;
 		this.raceService = raceService;
 	}
 
@@ -40,6 +44,6 @@ public class RaceController {
 	
 	@GetMapping("/{raceId}/participants/count")
 	public int countRunnersPerRace(@PathVariable Long raceId){
-		return raceService.countRunnersPerRace(raceId);
+		return registrationService.countRunnerPerRace(raceId);
 	}
 }
