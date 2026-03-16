@@ -37,5 +37,9 @@ public class RaceController {
 	public Race getById(@PathVariable Long id){
 		return raceService.getById(id);
 	}
-
+	
+	@GetMapping("/{raceId}/participants/count")
+	public int countRunnersPerRace(@PathVariable Long raceId){
+		return raceService.countRunnersPerRace(raceId);
+	}
 }
