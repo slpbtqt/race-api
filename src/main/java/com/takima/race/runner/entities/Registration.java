@@ -30,4 +30,34 @@ public class Registration {
 	public int hashCode() {
 		return Objects.hashCode(runnerId);
 	}
+	//Getter and setter
+	public long getId() {
+		return id;
+	}
+	public void setId(long id) {
+		this.id = id;
+	}
+
+	public long getRunnerId() {
+		return runnerId;
+	}
+	public void setRunnerId(long runnerId) {
+		this.runnerId = runnerId;
+	}
+
+	public long getRaceId() {
+		return raceId;
+	}
+	public void setRaceId(long raceId) {
+		this.raceId = raceId;
+	}
+
+	public Date getDate() {
+		return date;
+	}
+	public void setDate(Date date) {
+		this.date = date;
+	}
+
+
 }
