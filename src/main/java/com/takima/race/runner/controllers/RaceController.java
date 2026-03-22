@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.takima.race.runner.RegistrationRequest;
 import com.takima.race.runner.entities.Race;
+import com.takima.race.runner.entities.Registration;
 import com.takima.race.runner.services.RaceService;
 import com.takima.race.runner.services.RegistrationService;
 
@@ -46,4 +48,14 @@ public class RaceController {
 	public int countRunnersPerRace(@PathVariable Long raceId){
 		return registrationService.countRunnerPerRace(raceId);
 	}
+
+	@PostMapping("/{raceId}/registrations")
+	public Registration addRunnerToRace(@PathVariable Long raceId, @RequestBody RegistrationRequest request){
+		return registrationService.addRunnerToRace(raceId, request.getRunnerId());	
+	}
+
+	@GetMapping("/{raceId}/registrations){
+	
+	}
+
 }

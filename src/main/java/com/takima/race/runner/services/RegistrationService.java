@@ -2,9 +2,12 @@ package com.takima.race.runner.services;
 
 import org.springframework.stereotype.Service;
 
+import com.takima.race.runner.RegistrationRequest;
 import com.takima.race.runner.entities.Registration;
 import com.takima.race.runner.repositories.RegistrationRepository;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -27,5 +30,12 @@ public class RegistrationService {
 		}
 
 		return registrations.size();
+	}
+	public Registration addRunnerToRace(Long raceId, Long runnerId){
+		Registration registration = new Registration();
+		registration.setRunnerId(runnerId);
+		registration.setRaceId(raceId);
+		registration.setRegistrationDate(LocalDate.now());
+		return registrationRepository.save(registration);
 	}
 }

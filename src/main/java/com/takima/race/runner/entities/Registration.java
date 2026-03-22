@@ -1,6 +1,8 @@
 package com.takima.race.runner.entities;
 
 import java.sql.Date;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.Objects;
 
 import jakarta.persistence.Entity;
@@ -17,6 +19,9 @@ public class Registration {
 	private long id;
 	private long runnerId;
 	private long raceId;
+	private LocalDate registrationDate;
+
+
 
 	@Override
 	public boolean equals(Object o) {
@@ -50,4 +55,12 @@ public class Registration {
 	public void setRaceId(long raceId) {
 		this.raceId = raceId;
 	}
+
+	public LocalDate getRegistrationDate() {
+		return registrationDate;
+	}
+	public void setRegistrationDate(LocalDate localDate) {
+		this.registrationDate = localDate;
+	}
+
 }
