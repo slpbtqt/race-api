@@ -1,6 +1,7 @@
 package com.takima.race.runner.controllers;
 
 import com.takima.race.runner.entities.Runner;
+import com.takima.race.runner.services.RegistrationService;
 import com.takima.race.runner.services.RunnerService;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,9 +19,11 @@ import java.util.List;
 @RequestMapping("/runners")
 public class RunnerController {
 	private final RunnerService runnerService;
+	private final RegistrationService registrationService;
 
-	public RunnerController(RunnerService runnerService) {
+	public RunnerController(RunnerService runnerService, RegistrationService registrationService) {
 		this.runnerService = runnerService;
+		this.registrationService = registrationService;
 	}
 
 	@GetMapping
@@ -47,6 +50,12 @@ public class RunnerController {
 	public void put(@RequestBody Runner runner,@PathVariable Long id){
 		runnerService.put(runner, id);
 	}
+
+	@GetMapping("/{runnerId}/races")
+	public List<Long> listRacesOfRunner(@PathVariable Long runnerId){
+		return registrationService.listRacesOfRunner(runnerId);
+	}
+
 }
 
 

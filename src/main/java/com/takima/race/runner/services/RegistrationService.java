@@ -8,6 +8,7 @@ import com.takima.race.runner.repositories.RegistrationRepository;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -50,4 +51,19 @@ public class RegistrationService {
 		}
 	return registrations;
 	}
+
+	public List<Long> listRacesOfRunner(Long runnerId){
+
+		List<Registration> registrations = registrationRepository.findAll();
+		List<Long> rList = new ArrayList<>();
+
+		for (Registration r : registrations) {
+			if (r.getRunnerId() == runnerId) {
+				rList.add(r.getRaceId());
+			}
+		}
+
+		return rList;
+	}
+		
 }
