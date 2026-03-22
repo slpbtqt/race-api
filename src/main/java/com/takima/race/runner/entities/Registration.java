@@ -17,7 +17,6 @@ public class Registration {
 	private long id;
 	private long runnerId;
 	private long raceId;
-	private Date date;
 
 	@Override
 	public boolean equals(Object o) {
