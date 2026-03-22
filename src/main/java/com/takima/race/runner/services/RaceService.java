@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.takima.race.runner.entities.Race;
+import com.takima.race.runner.exceptions.DoesNotExistsException;
 import com.takima.race.runner.repositories.RaceRepository;
 import com.takima.race.runner.repositories.RegistrationRepository;
 
@@ -31,9 +32,7 @@ public class RaceService {
 	}
 
 	public Race getById(Long id){
-		return raceRepository.findById(id).orElseThrow(()->
-			new ResponseStatusException(HttpStatus.NOT_FOUND, String.format("Race %s not found", id)));
-		
+		return raceRepository.findById(id).orElseThrow(()-> new DoesNotExistsException());
 	}
 }
 

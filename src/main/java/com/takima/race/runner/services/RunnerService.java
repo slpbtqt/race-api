@@ -3,6 +3,7 @@ package com.takima.race.runner.services;
 import com.takima.race.runner.entities.Registration;
 import com.takima.race.runner.entities.Runner;
 import com.takima.race.runner.exceptions.CorrectEmailException;
+import com.takima.race.runner.exceptions.DoesNotExistsException;
 import com.takima.race.runner.repositories.RegistrationRepository;
 import com.takima.race.runner.repositories.RunnerRepository;
 import org.springframework.http.HttpStatus;
@@ -26,12 +27,8 @@ public class RunnerService {
 	}
 
 	public Runner getById(Long id) {
-		return runnerRepository.findById(id).orElseThrow(() ->
-			new ResponseStatusException(
-				HttpStatus.NOT_FOUND,
-				String.format("Runner %s not found", id)
-			)
-		);
+		return runnerRepository.findById(id).orElseThrow(() -> new DoesNotExistsException());
+		
 	}
 
 	public Runner create(Runner runner) {
