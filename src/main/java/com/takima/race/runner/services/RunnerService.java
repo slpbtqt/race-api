@@ -1,6 +1,9 @@
 package com.takima.race.runner.services;
 
+import com.takima.race.runner.entities.Registration;
 import com.takima.race.runner.entities.Runner;
+import com.takima.race.runner.exceptions.CorrectEmailException;
+import com.takima.race.runner.repositories.RegistrationRepository;
 import com.takima.race.runner.repositories.RunnerRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -31,9 +34,13 @@ public class RunnerService {
 		);
 	}
 
-	public Runner create(Runner runner){
-		return runnerRepository.save(runner);
+	public Runner create(Runner runner) {
+		if(runner.getEmail().indexOf('@') == -1){
+			throw new CorrectEmailException();
+		}
+		return runnerRepository.save(runner);	
 	}
+
 
 	public void delete(Long id){
 		runnerRepository.deleteById(id);
@@ -48,5 +55,5 @@ public class RunnerService {
 		return runnerRepository.save(existingRunner);
 
 	}
-	
+
 }
