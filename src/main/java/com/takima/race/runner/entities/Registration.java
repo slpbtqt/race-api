@@ -50,13 +50,4 @@ public class Registration {
 	public void setRaceId(long raceId) {
 		this.raceId = raceId;
 	}
-
-	public Date getDate() {
-		return date;
-	}
-	public void setDate(Date date) {
-		this.date = date;
-	}
-
-
 }
