@@ -38,4 +38,16 @@ public class RegistrationService {
 		registration.setRegistrationDate(LocalDate.now());
 		return registrationRepository.save(registration);
 	}
+
+	public List<Registration> listRunnersOfRace(Long raceId){
+		List<Registration> registrations = registrationRepository.findAll();
+
+		for (int i = 0; i < registrations.size(); i++) {
+			if (registrations.get(i).getRaceId() != raceId) {
+				registrations.remove(i);
+				i--;
+			}
+		}
+	return registrations;
+	}
 }

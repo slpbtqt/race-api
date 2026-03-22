@@ -54,8 +54,11 @@ public class RaceController {
 		return registrationService.addRunnerToRace(raceId, request.getRunnerId());	
 	}
 
-	@GetMapping("/{raceId}/registrations){
-	
+	@GetMapping("/{raceId}/registrations")
+	public List<Registration> listRunnersOfRace(@PathVariable Long raceId){
+		return registrationService.listRunnersOfRace(raceId);	
 	}
-
+	
 }
+
+
